@@ -1,0 +1,43 @@
+{
+  "name": "shotmint",
+  "version": "0.9.0",
+  "description": "Zero-dependency Node.js/TypeScript client for Shotmint (54 MCP tools & 13 APIs: screenshots, Firecrawl-style scrape/crawl, PDF/OCR/AcroForms, Excel/Word, QA audit, Brand, Mermaid diagrams, slides, agent inboxes & watchdogs)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://shotmint.creasework.com/sdk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/creasework/shotmint-sdk.git",
+    "directory": "node"
+  },
+  "bugs": {
+    "url": "https://github.com/creasework/shotmint-sdk/issues"
+  },
+  "author": "Creasework <hello@creasework.com>",
+  "license": "MIT",
+  "keywords": [
+    "shotmint",
+    "screenshot",
+    "pdf",
+    "ocr",
+    "web-scraping",
+    "firecrawl",
+    "mermaid",
+    "brand-api",
+    "pptx",
+    "excel",
+    "word",
+    "mcp",
+    "ai-agents",
+    "visual-diff"
+  ]
+}
