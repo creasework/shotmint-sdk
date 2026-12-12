@@ -54,7 +54,7 @@ class Shotmint {
   async chartPresets() { return (await this._req('GET', '/v1/chart/presets')).json(); }
   /** 1200x630 Open Graph card PNG from a template (title, subtitle, theme...). 1 credit, identical repeats within 24h are free. */
   og(params) { return this._render('og', params, 'GET'); }
-  /** Free site check (0 credits, 500/day per key): type = 'ssl' | 'redirects' | 'headers' | 'links' | 'up'. */
+  /** Free site check (no credit used; daily cap per key): type = 'ssl' | 'redirects' | 'headers' | 'links' | 'up'. */
   async check(type, url) { return (await this._req('GET', '/v1/check', null, { type, url })).json(); }
   /** Credits left, low flag, key id and top-up URL. */
   async account() { return (await this._req('GET', '/v1/account')).json(); }
@@ -178,7 +178,7 @@ class Shotmint {
   async deleteWebhookBin(id) { return (await this._req('DELETE', '/v1/webhooks/bins/' + encodeURIComponent(id))).json(); }
   async webhookEvents(id, query) { return (await this._req('GET', '/v1/webhooks/bins/' + encodeURIComponent(id) + '/events', null, query || null)).json(); }
   async waitForWebhook(id, params = {}) { return (await this._req('POST', '/v1/webhooks/bins/' + encodeURIComponent(id) + '/wait', params)).json(); }
-  /** Create a free key (25 renders a month, one key per IP per 24h). */
+  /** Create a free key (free monthly allowance, one key per IP per 24h). */
   static async freeKey({ baseUrl = DEFAULT_BASE } = {}) {
     return (await new Shotmint(null, { baseUrl })._req('POST', '/v1/keys/free')).json();
   }

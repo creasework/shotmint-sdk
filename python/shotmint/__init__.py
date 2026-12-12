@@ -97,7 +97,7 @@ class Shotmint:
         return self._render("og", params, "GET")
 
     def check(self, type, url):
-        """Free site check (0 credits, 500/day per key): type = "ssl", "redirects", "headers", "links" or "up". Returns a dict."""
+        """Free site check (no credit used; daily cap per key): type = "ssl", "redirects", "headers", "links" or "up". Returns a dict."""
         with self._req("GET", "/v1/check", query={"type": type, "url": url}) as r:
             return json.load(r)
 
@@ -355,7 +355,7 @@ class Shotmint:
 
     @staticmethod
     def free_key(base_url=DEFAULT_BASE):
-        """Create a free key (25 renders a month, one key per IP per 24h)."""
+        """Create a free key (free monthly allowance, one key per IP per 24h)."""
         with Shotmint(key="", base_url=base_url)._req("POST", "/v1/keys/free") as r:
             return json.load(r)
 
