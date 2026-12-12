@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "shotmint"
 version = "0.9.0"
-description = "Zero-dependency Python client for Shotmint (54 MCP tools & 13 APIs: screenshots, web scraping/crawl, PDF/OCR/AcroForms, Excel/Word, QA audit, Brand, Mermaid diagrams, slides, agent inboxes & watchdogs)"
+description = "Zero-dependency Python client for Shotmint (MCP tools & APIs: screenshots, web scraping/crawl, PDF/OCR/AcroForms, Excel/Word, QA audit, Brand, Mermaid diagrams, slides, agent inboxes & watchdogs)"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"

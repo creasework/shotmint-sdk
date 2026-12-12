@@ -1,7 +1,7 @@
 {
   "name": "shotmint",
   "version": "0.9.0",
-  "description": "Zero-dependency Node.js/TypeScript client for Shotmint (54 MCP tools & 13 APIs: screenshots, Firecrawl-style scrape/crawl, PDF/OCR/AcroForms, Excel/Word, QA audit, Brand, Mermaid diagrams, slides, agent inboxes & watchdogs)",
+  "description": "Zero-dependency Node.js/TypeScript client for Shotmint (MCP tools & APIs: screenshots, Firecrawl-style scrape/crawl, PDF/OCR/AcroForms, Excel/Word, QA audit, Brand, Mermaid diagrams, slides, agent inboxes & watchdogs)",
   "main": "index.js",
   "types": "index.d.ts",
   "files": [
