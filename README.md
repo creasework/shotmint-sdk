@@ -8,13 +8,35 @@ Official **zero-dependency** SDKs for **[Shotmint](https://shotmint.creasework.c
 - **Excel (.xlsx) & Word (.docx)** (`/v1/excel/*`, `/v1/word/*`)
 - **Frontend QA Audit & Visual Diff** (`/v1/audit/web`, `/v1/diff/visual`)
 - **Brand, Diagrams, Slides & Media** (`/v1/brand`, `/v1/diagram` Mermaid/DOT + signed `/d/` URLs, `/v1/slides` `.pptx` & LinkedIn carousels, FFmpeg `/v1/video/storyboard`, `/v1/image/transform|redact`, `/v1/barcode`)
-- **Agent Inboxes & Watchdogs** (`/v1/email/parse` OTP/link parser, free agent inboxes, free dead-man-switch cron watchdogs, free webhook capture bins)
+- **Email Parsing & Watchdogs** (`/v1/email/parse` OTP/link parser, dead-man-switch cron watchdogs, webhook capture bins)
+- **Scheduled Snapshots & ProofVault RFC 3161** ([`/snapshot-watch`](https://shotmint.creasework.com/snapshot-watch), [`/schedules`](https://shotmint.creasework.com/schedules), [`/compliance-archive`](https://shotmint.creasework.com/compliance-archive) — `POST /v1/schedules`)
 
-## Pricing
+## New: Scheduled Snapshots & ProofVault RFC 3161 Web Archiving
 
-- **Free key (zero signup, no card):** `curl -X POST https://shotmint.creasework.com/v1/keys/free`, with a free monthly allowance
-- **Prepaid packs:** one-time payments, no subscription, credits never expire
-- Current allowance, packs and prices: **[shotmint.creasework.com/pricing](https://shotmint.creasework.com/pricing)**
+- **Scheduled Snapshots** ([`/snapshot-watch`](https://shotmint.creasework.com/snapshot-watch)) — automated hourly/daily/weekly/monthly URL-to-PDF, screenshots, and pixel visual-diff alerts via webhook (`POST /v1/schedules`, dashboard at [`/schedules`](https://shotmint.creasework.com/schedules)).
+- **ProofVault Compliance Archiving** ([`/compliance-archive`](https://shotmint.creasework.com/compliance-archive)) — tamper-evident web captures (PNG + A4 PDF + served HTML + rendered DOM + HTTP/TLS headers + SHA-256 `manifest.json` + OpenSSL-verified **RFC 3161 timestamp** from `freetsa.org` + public `/verify/:id` proof page; *technical capture, not a notary or eIDAS-qualified timestamp*).
+- **51-Tool Remote MCP Server** ([`/mcp-server`](https://shotmint.creasework.com/mcp-server)) — Streamable HTTP at `https://shotmint.creasework.com/mcp` with **OAuth 2.1** (RFC 9728 / RFC 8414 / RFC 7591 DCR + PKCE S256).
+
+## Pricing (EUR — 2 Months Free on Annual)
+
+| Plan | Monthly | Annual | Credits / mo | Highlights |
+| :--- | ---: | ---: | ---: | :--- |
+| Free | €0 | €0 | 15 | No signup (`POST /v1/keys/free`) · 1 weekly/monthly schedule |
+| Starter | **€15/mo** | €150/yr | 3,000 | All 51 MCP tools & 13 APIs · 3 schedules · 10 monitors |
+| Pro *(Most Popular)* | **€39/mo** | €390/yr | 15,000 | 30 schedules · visual diffs · **ProofVault RFC 3161 (12-mo)** · 50 monitors |
+| Agency | **€129/mo** | €1,290/yr | 75,000 | 200 schedules · **ProofVault RFC 3161 (36-mo)** · 200 monitors · priority queue |
+
+One-time prepaid packs remain available if you prefer pay-as-you-go (`€9 / 1,500 cr · €29 / 6,000 cr · €79 / 20,000 cr`, never expire).
+
+**1-Click Subscribe (no existing key required):** [Starter €15/mo](https://shotmint.creasework.com/buy/instant?pack=starter_monthly&ref=github) · [**Pro €39/mo**](https://shotmint.creasework.com/buy/instant?pack=pro_monthly&ref=github) · [Pro €390/yr](https://shotmint.creasework.com/buy/instant?pack=pro_annual&ref=github) · [Agency €129/mo](https://shotmint.creasework.com/buy/instant?pack=agency_monthly&ref=github) · [Compare all plans](https://shotmint.creasework.com/pricing).
+
+```bash
+# Schedule a weekly ProofVault RFC 3161 archive (Pro or Agency plan)
+curl -X POST https://shotmint.creasework.com/v1/schedules \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com/terms","mode":"evidence_rfc3161","cadence":"weekly","label":"Terms proof"}'
+```
 
 ## Node.js / TypeScript (`node/`)
 
@@ -38,7 +60,7 @@ data = sm.web_scrape(url="https://example.com/pricing", include_tables=True)
 audit = sm.web_audit(url="https://example.com")
 ```
 
-## Remote MCP Server (54 Tools, Zero Install)
+## Remote MCP Server (51 Tools, OAuth 2.1, Zero Install)
 
 ```json
 {
@@ -52,5 +74,8 @@ audit = sm.web_audit(url="https://example.com")
 ```
 
 - Docs: https://shotmint.creasework.com/docs
+- Pricing & Billing Portal: https://shotmint.creasework.com/pricing
 - MCP server: https://shotmint.creasework.com/mcp-server
+- Scheduled Snapshots: https://shotmint.creasework.com/snapshot-watch · ProofVault: https://shotmint.creasework.com/compliance-archive
 - Agent skill: https://github.com/creasework/shotmint-skill
+- Support: `hello@creasework.com`
