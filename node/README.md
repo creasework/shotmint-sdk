@@ -38,7 +38,7 @@ data = sm.web_scrape(url="https://example.com/pricing", include_tables=True)
 audit = sm.web_audit(url="https://example.com")
 ```
 
-## Remote MCP Server (54 Tools, Zero Install)
+## Remote MCP Server (51 Tools, Zero Install)
 
 ```json
 {

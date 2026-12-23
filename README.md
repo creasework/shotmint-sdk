@@ -19,16 +19,16 @@ Official **zero-dependency** SDKs for **[Shotmint](https://shotmint.creasework.c
 
 ## Pricing (EUR — 2 Months Free on Annual)
 
-| Plan | Monthly | Annual | Credits / mo | Highlights |
+| Plan | Monthly *(FOUNDING20 × 3 mo)* | Annual | Credits / mo | Highlights |
 | :--- | ---: | ---: | ---: | :--- |
 | Free | €0 | €0 | 15 | No signup (`POST /v1/keys/free`) · 1 weekly/monthly schedule |
-| Starter | **€15/mo** | €150/yr | 3,000 | All 51 MCP tools & 13 APIs · 3 schedules · 10 monitors |
-| Pro *(Most Popular)* | **€39/mo** | €390/yr | 15,000 | 30 schedules · visual diffs · **ProofVault RFC 3161 (12-mo)** · 50 monitors |
-| Agency | **€129/mo** | €1,290/yr | 75,000 | 200 schedules · **ProofVault RFC 3161 (36-mo)** · 200 monitors · priority queue |
+| Starter | **€12/mo** *(reg. €15)* | €150/yr | 3,000 | All 51 MCP tools & 13 APIs · 3 schedules · 10 monitors |
+| Pro *(Most Popular)* | **€31.20/mo** *(reg. €39)* | €390/yr | 15,000 | 30 schedules · visual diffs · **ProofVault RFC 3161 (12-mo)** · 50 monitors |
+| Agency | **€103.20/mo** *(reg. €129)* | €1,290/yr | 75,000 | 200 schedules · **ProofVault RFC 3161 (36-mo)** · 200 monitors |
 
-One-time prepaid packs remain available if you prefer pay-as-you-go (`€9 / 1,500 cr · €29 / 6,000 cr · €79 / 20,000 cr`, never expire).
+One-off jobs from €3 · one-time prepaid packs remain available if you prefer pay-as-you-go (`€9 / 1,500 cr · €29 / 6,000 cr · €79 / 20,000 cr`, never expire).
 
-**1-Click Subscribe (no existing key required):** [Starter €15/mo](https://shotmint.creasework.com/buy/instant?pack=starter_monthly&ref=github) · [**Pro €39/mo**](https://shotmint.creasework.com/buy/instant?pack=pro_monthly&ref=github) · [Pro €390/yr](https://shotmint.creasework.com/buy/instant?pack=pro_annual&ref=github) · [Agency €129/mo](https://shotmint.creasework.com/buy/instant?pack=agency_monthly&ref=github) · [Compare all plans](https://shotmint.creasework.com/pricing).
+**Plans (`FOUNDING20` -20% × 3 mo auto-applied):** [Starter €12/mo](https://shotmint.creasework.com/pricing?ref=github) · [**Pro €31.20/mo**](https://shotmint.creasework.com/pricing?ref=github) · [Pro €390/yr](https://shotmint.creasework.com/pricing?ref=github) · [Agency €103.20/mo](https://shotmint.creasework.com/pricing?ref=github) · [Compare all plans](https://shotmint.creasework.com/pricing?ref=github).
 
 ```bash
 # Schedule a weekly ProofVault RFC 3161 archive (Pro or Agency plan)
